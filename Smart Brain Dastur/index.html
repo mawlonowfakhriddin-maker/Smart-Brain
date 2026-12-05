@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Brain — o‘quv markazi</title>
+<style>
+:root{--bg:#f3f4fb;--card:#fff;--ink:#1d2140;--mut:#6b7094;--line:#e4e6f4;--p:#5b4bdb;--p2:#8a5cf6;--ok:#12a97a;--warn:#f59e0b;--bad:#ef4444;--sh:0 8px 30px rgba(60,50,150,.10);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1224;--card:#191d38;--ink:#eceeff;--mut:#9aa0c8;--line:#2a2f55;--sh:0 8px 30px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#0f1224;--card:#191d38;--ink:#eceeff;--mut:#9aa0c8;--line:#2a2f55;--sh:0 8px 30px rgba(0,0,0,.4)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100vh}
+.wrap{max-width:1000px;margin:0 auto;padding:18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;letter-spacing:-.3px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--p),var(--p2));display:grid;place-items:center;font-size:24px;box-shadow:0 6px 16px rgba(91,75,219,.4)}
+.brand small{display:block;font-weight:500;font-size:12px;color:var(--mut);letter-spacing:0}
+.btn{border:0;border-radius:12px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;transition:.15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:10px}
+.card{background:var(--card);border-radius:20px;padding:22px;box-shadow:var(--sh);border:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:stretch}
+.hero-l{background:linear-gradient(135deg,#4b3bd0,#8a5cf6 60%,#c084fc);color:#fff;border-radius:24px;padding:34px;position:relative;overflow:hidden}
+.hero-l h1{font-size:34px;line-height:1.1;margin:0 0 12px}
+.hero-l p{opacity:.9;line-height:1.5;margin:0 0 20px}
+.hero-l .b{position:absolute;right:-20px;bottom:-30px;font-size:150px;opacity:.18}
+.pill{display:inline-block;background:rgba(255,255,255,.2);padding:6px 12px;border-radius:99px;font-size:13px;margin:0 6px 6px 0}
+.tabs{display:flex;background:var(--bg);border-radius:14px;padding:4px;margin-bottom:18px}
+.tabs button{flex:1;border:0;background:none;padding:10px;border-radius:11px;font:inherit;font-weight:600;color:var(--mut);cursor:pointer}
+.tabs button.on{background:var(--card);color:var(--p);box-shadow:var(--sh)}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:12px 0 6px}
+input,select{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;outline:0}
+input:focus,select:focus{border-color:var(--p)}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin-top:8px}
+.hint{font-size:12px;color:var(--mut);margin-top:10px;line-height:1.4}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--sh)}
+.stat b{display:block;font-size:28px;color:var(--p)}.stat span{font-size:13px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+h2{margin:0 0 4px;font-size:18px}h3{margin:0 0 10px;font-size:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mut);font-weight:600;padding:8px;font-size:12px;text-transform:uppercase}
+td{padding:10px 8px;border-top:1px solid var(--line)}
+.scroll{overflow-x:auto}
+.code{font-family:ui-monospace,Consolas,monospace;background:var(--bg);padding:3px 8px;border-radius:8px;font-size:13px;font-weight:700;color:var(--p)}
+.g{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:10px;font-weight:800;color:#fff;margin:2px}
+.g5{background:var(--ok)}.g4{background:#4ca7f0}.g3{background:var(--warn)}.g2,.g1{background:var(--bad)}
+.sc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:10px}
+.sub{background:var(--bg);border-radius:16px;padding:16px;border:1px solid var(--line)}
+.sub .n{font-weight:700;margin-bottom:6px}.sub .a{font-size:12px;color:var(--mut);margin-top:6px}
+.big{font-size:44px;font-weight:800;background:linear-gradient(135deg,var(--p),var(--p2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.item{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}.item .t{flex:1;font-size:14px}.item .t small{display:block;color:var(--mut)}
+.x{border:0;background:none;color:var(--mut);cursor:pointer;font-size:18px}.x:hover{color:var(--bad)}
+.empty{text-align:center;color:var(--mut);padding:22px;font-size:14px}
+.mode{font-size:12px;color:var(--mut);text-align:center;margin-top:16px}
+.ov{position:fixed;inset:0;background:rgba(10,12,35,.6);display:grid;place-items:center;padding:18px;z-index:50;backdrop-filter:blur(4px)}
+.mod{background:var(--card);border-radius:22px;padding:24px;width:100%;max-width:420px;box-shadow:var(--sh);border:1px solid var(--line)}
+@media(max-width:760px){.hero,.grid2{grid-template-columns:1fr}.hero-l{padding:24px}.hero-l h1{font-size:27px}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat b{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><div class="logo">🧠</div><div>Smart Brain<small>O‘quv markazi</small></div></div>
+    <button class="btn ghost sm" id="out" style="display:none">Chiqish</button>
+  </div>
+  <div id="app"></div>
+  <div class="mode" id="mode"></div>
+<div id="modal"></div>
+</div>
+
+<script>
+// ====== SOZLAMA: o‘qituvchilar uchun umumiy parol (shu yerda o‘zgartiring) ======
+const TEACHER_PASS = "SmartyBra82";
+const SUBJECTS = ["Ingliz tili","Matematika","Turk tili","Mental arifmetika"];
+
+let students = [], grades = [], role = null, me = null, tab = "teacher", err = "";
+let db = null, local = false;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const avg = a => a.length ? (a.reduce((x,y)=>x+y.score,0)/a.length) : 0;
+const fmt = n => n ? n.toFixed(2) : "—";
+
+// ====== Sessiya: kirgan odam saytdan chiqib ketsa ham saqlanadi ======
+let sess = null, tname = "";
+try{ sess = JSON.parse(localStorage.getItem("sb_sess")||"null"); }catch(e){}
+if(sess && sess.role==="teacher"){ role = "teacher"; tname = sess.name||""; }
+function saveSess(){ try{ localStorage.setItem("sb_sess", JSON.stringify(role==="teacher" ? {role,name:tname} : {role,id:me&&me.id})); }catch(e){} }
+function clearSess(){ sess = null; try{ localStorage.removeItem("sb_sess"); }catch(e){} }
+
+// ====== Ma'lumotlar qatlami: db (umumiy) yoki localStorage (shu qurilma) ======
+function loadLocal(){ try{ const d=JSON.parse(localStorage.getItem("sb")||"{}"); students=d.s||[]; grades=d.g||[]; }catch(e){} }
+function saveLocal(){ try{ localStorage.setItem("sb",JSON.stringify({s:students,g:grades})); }catch(e){} }
+const snap = s => s.docs.map(d => ({id:d.id, ...d.data()}));
+
+async function init(){
+  try { db = await claude.use("db"); } catch(e){ db = null; }
+  if(db){
+    db.collection("students").onSnapshot(s=>{students=snap(s);render()},()=>{});
+    db.collection("grades").onSnapshot(s=>{grades=snap(s);render()},()=>{});
+    $("#mode").textContent = "🌐 Umumiy baza: ma’lumotlar barcha qurilmalarda bir xil";
+  } else {
+    local = true; loadLocal();
+    $("#mode").textContent = "💾 Ma’lumotlar shu qurilmada saqlanadi";
+  }
+  render();
+}
+const slug = s => s.toLowerCase().replace(/[ʻ’‘'`]/g,"").replace(/[^a-z0-9]/g,"");
+function uniqueLogin(f,l){
+  const base = (slug(f)||"user")+"."+(slug(l)||"x"), used = new Set(students.map(s=>(s.login||"").toLowerCase()));
+  if(!used.has(base)) return base;
+  for(const suf of ["_","-","1"]) if(!used.has(base+suf)) return base+suf;
+  let i=2; while(used.has(base+i)) i++; return base+i;
+}
+function uniqueCode(){
+  const A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789", used=new Set(students.map(s=>s.id)); let c;
+  do{ const r=new Uint32Array(6); crypto.getRandomValues(r); c=[...r].map(x=>A[x%A.length]).join(""); }while(used.has(c));
+  return c;
+}
+async function addStudent(first, last, group){
+  const st = {id:uniqueCode(), login:uniqueLogin(first,last), name:first+" "+last, group};
+  if(local){ students.push(st); saveLocal(); render(); return st; }
+  try{ await db.collection("students").doc(st.id).set({name:st.name,login:st.login,group}); return st; }
+  catch(e){ err="Yozishga ruxsat yo‘q (faqat muallif/Contributor)"; render(); return null; }
+}
+async function delStudent(id){
+  if(local){ students=students.filter(s=>s.id!==id); grades=grades.filter(g=>g.sid!==id); saveLocal(); render(); return; }
+  try{ await db.collection("students").doc(id).delete();
+    for(const g of grades.filter(g=>g.sid===id)) await db.collection("grades").doc(g.id).delete(); }catch(e){}
+}
+async function addGrade(g){
+  if(local){ grades.push({id:"g"+Date.now(),...g}); saveLocal(); render(); }
+  else { try{ await db.collection("grades").add(g); }catch(e){ err="Yozishga ruxsat yo‘q"; render(); } }
+}
+async function delGrade(id){
+  if(local){ grades=grades.filter(g=>g.id!==id); saveLocal(); render(); }
+  else { try{ await db.collection("grades").doc(id).delete(); }catch(e){} }
+}
+
+// ====== Ko'rinishlar ======
+function render(){
+  if(!role && sess && sess.role==="parent"){ const s=students.find(x=>x.id===sess.id); if(s){ role="parent"; me=s; } }
+  $("#out").style.display = role ? "" : "none";
+  $("#app").innerHTML = !role ? loginView() : role==="teacher" ? teacherView() : parentView();
+  bind();
+}
+function loginView(){
+  const t = tab==="teacher";
+  return `<div class="hero">
+    <div class="hero-l"><div class="b">🧠</div>
+      <h1>Bilim — kelajak<br>poydevori</h1>
+      <p>Smart Brain o‘quv markazining elektron baholash tizimi. Ustozlar baho qo‘yadi, ota-onalar farzandining natijalarini real vaqtda kuzatadi.</p>
+      <span class="pill">📚 Fanlar</span><span class="pill">⭐ Baholar</span><span class="pill">👨‍👩‍👧 Ota-onalar</span>
+    </div>
+    <div class="card">
+      <h2>Tizimga kirish</h2>
+      <div class="tabs" style="margin-top:14px">
+        <button data-tab="teacher" class="${t?"on":""}">👩‍🏫 O‘qituvchi</button>
+        <button data-tab="parent" class="${!t?"on":""}">👨‍👩‍👧 Ota-ona</button>
+      </div>
+      ${t ? `<label>Ism-familiya</label><input id="tname" placeholder="Masalan: Dilnoza Karimova" autocomplete="name"><label>Parol</label><input id="pin" type="password" placeholder="Parolni kiriting">`
+          : `<label>Farzandingiz kodi (yoki logini)</label><input id="pcode" placeholder="Masalan: K7M2QX" autocapitalize="off">`}
+      <div class="err">${esc(err)}</div>
+      <button class="btn" id="login" style="width:100%;margin-top:6px">Kirish</button>
+      <div class="hint">${t ? "Parolni markaz ma’muriyatidan oling. Bir marta kirsangiz, keyingi safar avtomatik kirasiz." : "Kod farzandingiz ustozi tomonidan beriladi."}</div>
+    </div></div>`;
+}
+function gradeChips(list){ return list.map(g=>`<span class="g g${g.score}" title="${esc(g.date)}">${g.score}</span>`).join(""); }
+
+function teacherView(){
+  const opts = students.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} (${esc(s.id)})</option>`).join("");
+  const rows = students.map(s=>{ const gs=grades.filter(g=>g.sid===s.id);
+    return `<tr><td><b>${esc(s.name)}</b><br><small style="color:var(--mut)">${esc(s.group||"")}</small></td>
+    <td>${s.login?`<small style="color:var(--mut)">${esc(s.login)}</small><br>`:""}<span class="code">${esc(s.id)}</span></td><td><b>${fmt(avg(gs))}</b></td>
+    <td><button class="x" data-ds="${esc(s.id)}" title="O‘chirish">🗑</button></td></tr>`}).join("");
+  const recent = [...grades].sort((a,b)=>b.ts-a.ts).slice(0,8).map(g=>{ const s=students.find(x=>x.id===g.sid);
+    return `<div class="item"><span class="g g${g.score}">${g.score}</span>
+    <div class="t"><b>${esc(s?s.name:"—")}</b> · ${esc(g.subject)}<small>${esc(g.date)}${g.note?" · "+esc(g.note):""}</small></div>
+    <button class="x" data-dg="${esc(g.id)}">✕</button></div>`}).join("");
+  return `<div class="card" style="margin-bottom:18px;display:flex;align-items:center;gap:14px"><div class="logo">👩‍🏫</div><div><h2>Xush kelibsiz, ${esc(tname)}!</h2><span style="color:var(--mut);font-size:13px">O‘qituvchi paneli</span></div></div>
+  <div class="stats">
+    <div class="stat"><b>${students.length}</b><span>O‘quvchilar</span></div>
+    <div class="stat"><b>${grades.length}</b><span>Baholar</span></div>
+    <div class="stat"><b>${fmt(avg(grades))}</b><span>O‘rtacha ball</span></div></div>
+  <div class="err" style="margin:0 0 10px">${esc(err)}</div>
+  <div class="grid2">
+    <div class="card"><h2>⭐ Baho qo‘yish</h2>
+      ${students.length ? `<label>O‘quvchi</label><select id="gs">${opts}</select>
+      <div class="row"><div><label>Fan</label><select id="gsub">${SUBJECTS.map(x=>`<option>${x}</option>`).join("")}</select></div>
+      <div><label>Baho</label><select id="gsc">${[5,4,3,2,1].map(x=>`<option>${x}</option>`).join("")}</select></div></div>
+      <label>Izoh (ixtiyoriy)</label><input id="gn" maxlength="80" placeholder="Masalan: uy vazifasi a’lo">
+      <button class="btn" id="addg" style="width:100%;margin-top:14px">Baho qo‘yish</button>` : `<div class="empty">Avval o‘quvchi qo‘shing 👉</div>`}
+    </div>
+    <div class="card"><h2>➕ Yangi o‘quvchi</h2>
+      <div class="hint" style="margin:8px 0 16px">O‘quvchini alohida oynada ro‘yxatdan o‘tkazing. Unga login va noyob kod beriladi — kodni ota-onaga bering.</div>
+      <button class="btn" id="newst" style="width:100%">Ro‘yxatdan o‘tkazish oynasini ochish</button>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>👥 O‘quvchilar</h2><div class="scroll">
+      ${students.length?`<table><tr><th>Ism</th><th>Login / Kod</th><th>O‘rtacha</th><th></th></tr>${rows}</table>`:`<div class="empty">Hozircha o‘quvchi yo‘q</div>`}</div></div>
+    <div class="card"><h2>🕒 So‘nggi baholar</h2>${recent||`<div class="empty">Hozircha baho yo‘q</div>`}</div>
+  </div>`;
+}
+
+function parentView(){
+  const gs = grades.filter(g=>g.sid===me.id).sort((a,b)=>b.ts-a.ts);
+  const subs = SUBJECTS.map(sub=>{ const l=gs.filter(g=>g.subject===sub).reverse(); if(!l.length) return "";
+    return `<div class="sub"><div class="n">${esc(sub)}</div>${gradeChips(l)}<div class="a">O‘rtacha: <b>${fmt(avg(l))}</b></div></div>`}).join("");
+  const hist = gs.map(g=>`<div class="item"><span class="g g${g.score}">${g.score}</span>
+    <div class="t"><b>${esc(g.subject)}</b><small>${esc(g.date)}${g.note?" · "+esc(g.note):""}</small></div></div>`).join("");
+  return `<div class="card" style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:18px">
+    <div class="logo" style="width:64px;height:64px;font-size:32px">🎓</div>
+    <div style="flex:1;min-width:160px"><h2 style="font-size:22px">${esc(me.name)}</h2><span style="color:var(--mut)">${esc(me.group||"")} · <span class="code">${esc(me.id)}</span></span></div>
+    <div style="text-align:center"><div class="big">${fmt(avg(gs))}</div><span style="color:var(--mut);font-size:13px">umumiy o‘rtacha</span></div></div>
+  <div class="card" style="margin-bottom:18px"><h2>📚 Fanlar bo‘yicha</h2>${subs?`<div class="sc">${subs}</div>`:`<div class="empty">Hozircha baholar qo‘yilmagan</div>`}</div>
+  <div class="card"><h2>🕒 Baholar tarixi</h2>${hist||`<div class="empty">Hozircha baho yo‘q</div>`}</div>`;
+}
+
+function bind(){
+  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;err="";render()});
+  const L=$("#login"); if(L){
+    const go=()=>{
+      if(tab==="teacher"){ const n=$("#tname").value.trim();
+        if(!n) err="Ism-familiyangizni kiriting";
+        else if($("#pin").value!==TEACHER_PASS) err="Parol noto‘g‘ri";
+        else { role="teacher"; tname=n; err=""; saveSess(); } }
+      else { const c=$("#pcode").value.trim(), s=students.find(x=>x.id===c.toUpperCase()||(x.login||"").toLowerCase()===c.toLowerCase());
+        if(s){role="parent";me=s;err="";saveSess()}else err="Bunday kod topilmadi"; }
+      render(); };
+    L.onclick=go; document.querySelectorAll("#tname,#pin,#pcode").forEach(i=>i.onkeydown=e=>{if(e.key==="Enter")go()}); }
+  const N=$("#newst"); if(N) N.onclick=()=>{err="";openModal(false)};
+  const G=$("#addg"); if(G) G.onclick=()=>{ err=""; addGrade({sid:$("#gs").value,subject:$("#gsub").value,score:+$("#gsc").value,note:$("#gn").value.trim(),date:new Date().toLocaleDateString("uz-UZ"),ts:Date.now()}); };
+  document.querySelectorAll("[data-ds]").forEach(b=>b.onclick=()=>{ if(confirm&&true) delStudent(b.dataset.ds) });
+  document.querySelectorAll("[data-dg]").forEach(b=>b.onclick=()=>delGrade(b.dataset.dg));
+}
+$("#out").onclick=()=>{role=null;me=null;tname="";err="";clearSess();render()};
+function openModal(st){
+  const m=$("#modal");
+  if(st===null){m.innerHTML="";return}
+  m.innerHTML=`<div class="ov"><div class="mod">`+(st?`
+    <div style="text-align:center"><div class="logo" style="margin:0 auto 10px">✅</div><h2>${esc(st.name)} ro‘yxatga olindi</h2></div>
+    <div class="sub" style="margin:14px 0;text-align:center"><div class="a">O‘quvchi logini</div><div class="code" style="display:inline-block;margin-top:4px">${esc(st.login)}</div>
+    <div class="a" style="margin-top:14px">Kirish kodi (ota-ona uchun)</div><div class="big" style="font-size:36px;letter-spacing:4px">${esc(st.id)}</div></div>
+    <div class="hint">Shu kodni ota-onaga bering. Kod bilan farzandining baholarini kuzata oladi.</div>
+    <button class="btn" id="mclose" style="width:100%;margin-top:14px">Yopish</button>`
+  :`<h2>➕ Yangi o‘quvchi</h2>
+    <div class="row"><div><label>Ism</label><input id="mfn" placeholder="Ali"></div><div><label>Familiya</label ><input id="mln" placeholder="Valiyev"></div></div>
+    <label>Guruh</label><input id="mgr" placeholder="Masalan: Mental arifmetika-2">
+    <div class="err" id="merr"></div>
+    <div class="row" style="margin-top:6px"><button class="btn ghost" id="mclose">Bekor qilish</button><button class="btn" id="msave">Ro‘yxatga olish</button></div>`)+`</div></div>`;
+  $("#mclose").onclick=()=>openModal(null);
+  const sv=$("#msave"); if(sv) sv.onclick=async()=>{
+    const f=$("#mfn").value.trim(), l=$("#mln").value.trim();
+    if(!f||!l){$("#merr").textContent="Ism va familiyani kiriting";return}
+    sv.disabled=true; const r=await addStudent(f,l,$("#mgr").value.trim()); openModal(r||null); };
+}
+render(); init();
+</script>
+</body>
+</html>
